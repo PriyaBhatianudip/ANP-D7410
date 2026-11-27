@@ -1,0 +1,85 @@
+Download/Upload options
+-------------------------
+
+->  download :  to get files/data from a website or an application.
+->>> on the home user will be able to download the company information/brochure.
+
+->  upload  :  to provide files to an application or website.
+  ->> we will add the upload option in the registration page, so that user can upload his documents.
+------------------------------------------
+File download using thymeleaf
+--------------------------------
+Step 1:  store brochures in the static folder.
+Step 2:  in the home page, provide option for download.
+
+<h3>Download Company Information and Resources</h3>
+    <ul>
+    	<li>
+    		<a th:href="@{/brochures/ThinkEdges Private Limited BDE WFH.pdf}" download>
+    			Download Company Profile
+    		</a>  
+    	</li>
+    	
+    	<li>
+    		<a th:href="@{/brochures/Python_Generators_Practical_Assignment.docx}" download>
+    			Download Company Resources
+    		</a> 
+    	</li>
+    </ul>
+---------------------------------------------------------
+Upload documents
+-------------------
+1. Add Properties to the application.properties file
+	spring.servlet.multipart.enabled=true
+	spring.servlet.multipart.max-file-size = 5MB
+	spring.servlet.multipart.max-request-size = 25MB
+	
+	app.upload.dir = uploads/employee-documents
+
+2. create a new folder for uploads in the main project folder.
+3. add code for uploading a file into the html file.
+-> first add enctype in form action field
+<form th:action="@{/employee/register}"
+          th:object="${employee}"
+          method="post"
+          enctype="multipart/form-data">
+-> Add a new input field for file:-
+<input type="file" name="documents" multiple 
+		accept=".pdf, .docx, .jpg, .jpeg, .png"
+		required>
+4. create/update an entity file to store document related information
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@ToString
+@Entity
+@Table(name = "employee_documents")
+public class EmployeeDocument 
+{
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long documentId;
+	private String employeeId;
+	private String registrationId;
+	private String orginalFileName;
+	private String storedFileName;
+	private String filePath;
+	private String contentType;
+	private Long fileSize;
+}
+5. create a repository for employee documents
+public interface EmployeeDocumentsRepository extends 
+JpaRepository<EmployeeDocument, Long>
+{
+	List<EmployeeDocument> findByRegistrationId(String registrationId);
+	
+	List<EmployeeDocument> findByEmployeeId(String employeeId);
+	
+	void deleteByRegistrationId(String registrationId);
+}
+6. Create File Storage Service
+->  create the upload directory automatically
+->  validate file extensions
+->  generate unique filenames
+->  store uploaded files
+->  prevent users from overwriting existing files by uploading files with identical names.

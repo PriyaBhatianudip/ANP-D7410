@@ -1,0 +1,87 @@
+Validation 
+-----------
+Validating the data which we are receiving from the user side. This process is known as validation. 
+Example:
+-> checking whether the name is in correct order
+-> checking password strength
+-> check if mobile number is in correct format
+->  check email for its validity
+
+Suppose we have following json data:-
+{
+    "name": "",
+    "email": "abc",
+    "age": 15,
+    "phone": "12345",
+    "salary": -5000
+}
+
+----------------------------------
+Validation in spring boot is of two types:-
+1. Client Side validation  :  it is performed on the front end part of the data. for example, applying validations using the form elements, java script, thyme leaf etc.
+For example:-
+<form>
+    <input type="text" name="name" required>
+
+    <input type="email" name="email" required>
+
+    <input type="number" name="age" min="18" required>
+
+    <button type="submit">Register</button>
+</form>
+But  there can be restrictions depending on the user
+like:-
+-> user can disable java script on his browser
+-> user can modify the html code
+-> user can use the postman
+-> user can send request directly to the APIs.
+
+2. Server Side validation : this is performed at the backend of application.
+In spring boot, we have multiple inbuilt validation annotations, which we can apply on the properties.
+Annotations in Spring Boot
+---------------------------
+1. @Valid :  it is used on the controller level. Placed on Controller method parameters like @RequestBody  or nested object fields to trigger validation of their internal constraints.
+2. @Validated :  it is a variant of @Valid. it is used at the class level, for example on  @RestController or @Service classes. 
+it is used to enable validation of method parameters such as @RequestParam, @PathVariable or to specify validation groups.
+3.  @Null : the value of parameter/property is null.
+4.  @NotNull  :  the element cannot be null but empty string or collections are allowed.
+5.  @NotEmpty :  the element cannot be null and must have a size/length greater than 0.
+6.  @NotBlank :  the string cannot be null and must contain at least one non-whitespace character.
+7. @Size : it is used to apply size restrictions on the variable value by using min, max value with the @Size annotation.  for example 
+@Size(min=value, max=value)
+
+8. @Min/@Max  : it ensures that an integer or numeric value is greater than or equals to @Min value or less than or equals to @Max value
+	Example  @Min(value)    @Max(value)
+9. @DecimalMin/@DecimalMax  :  it is similar to Min/Max annotations but it also supports decimal values.
+10.@Positive/@PositiveOrZero   :  it requires a number to be strictly greater than 0 or greater than or equals to zero.
+11. @Negative/ @NegativeOrZero:  it requires  a number to be strictly less than 0 or less than or equals to zero.
+12. @Digits:  it validates that a number has no more than the specified number of integer or factional digits.
+example @Digits(integer=, fraction=)
+13.  @Email  : it checks whether the string is well formatted email or not
+14. @Pattern(regexp=): it validates that the string matches the given regular expression.
+15. @Past/@PastOrPresent :  it checks that the date/time is strictly in the past or in the past/present.
+16. @Future/@FutureOrPresent :  it checks that the date/time is strictly in the future or future/present.
+17. @AssertTrue/@AssertFalse :  it ensures that the Boolean value is true or false 
+18. @URL : validates that a string is a valid URL.
+19. @Length(min=, max=):  it is similar to @Size but it is a hibernate-specific annotation.
+20.  @Range(min=, max=) :  it is a combination of @Min and @Max into a single annotation for numbers
+21. @CreditCardNumber :  it checks if a string passes the Luhn algorithm checksum for credit cards.
+22. @UUID  :  it validates if a string conforms a valid UUID format
+-----------------------------------------------------------------------
+Assignment
+Create an mvc project.
+1.  create an entity class Student with fields -  studentid, name, course, fees, marks, emailid, phone, address
+2. apply validations on studentid, name ->  not empty,  fees -  non-negatitve,  min/max option
+emailid -  valid email id ,  phone(min/max)
+3.  create a form in html and use thyme leaf on front end side to check/validate and print errors
+4. create controller to return registration form / submit new registration/show registration
+ 
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,29 @@
+Q. Develop an Employee Email Communication System
+Develop a web-based Employee Management and Communication System using Spring Boot, Spring MVC, Thymeleaf and JavaMailSender.
+
+The application will allow an administrator to manage employee information and communicate with employees through email.
+Develop a web-based Employee Management and Communication System using Spring Boot, Spring MVC, Thymeleaf and JavaMailSender.
+
+The application will allow an administrator to manage employee information and communicate with employees through email.
+
+2. Functional Requirements
+Module 1:  create a home page which should display options to the employee in the nav bar.
+options must include registration, login, view details
+Module 2: Employee Registration
+Create a form to register new employees.
+The form should contain:
+Employee ID
+Employee Name
+Email Address
+Department
+Designation
+Salary
+Joining Date
+Functionalities:
+Add a new employee.
+2. Validate mandatory fields.
+3. Display a success message after registration.
+4. Prevent duplicate employee IDs.
+5. Upon submitting the form, the email with otp should be sent to the user.
+6. After submission the window should display page for otp verification.
+7. once verification is completed successfully, then the employee details should be submitted/stored in the database, otherwise operation will rollback.

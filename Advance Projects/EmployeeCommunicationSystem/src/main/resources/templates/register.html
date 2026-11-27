@@ -8,6 +8,8 @@
 <body>
 
     <h2>Employee Registration Form</h2>
+    
+    
 
     <a th:href="@{/}">Home</a>
 
@@ -23,8 +25,15 @@
 
     <form th:action="@{/employee/register}"
           th:object="${employee}"
-          method="post">
+          method="post"
+          enctype="multipart/form-data">
 
+<div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
+    	<ul>
+    		<li th:each="err : ${#fields.errors('*')}" 
+    		th:text="${err}"></li>
+    	</ul>
+    </div>
         Employee ID:
         <input type="text" th:field="*{employeeId}">
         <span th:errors="*{employeeId}"></span>
@@ -61,6 +70,19 @@
         <span th:errors="*{joiningDate}"></span>
         <br><br>
 
+		<input type="file" name="documents" multiple 
+		accept=".pdf, .docx, .jpg, .jpeg, .png"
+		required>
+		<p>
+			Upload your resume, educational certificates or
+			identity documents
+		</p>
+		<p>
+			Allowed format : PDF, DOCX, JPG, JPEG, PNG
+		</p>
+		<p>
+			Maximum File Size : 5 MB per document
+		</p>
         <button type="submit">Register Employee</button>
 
     </form>
